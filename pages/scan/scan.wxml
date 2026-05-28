@@ -1,0 +1,44 @@
+<view class="container">
+  <view class="scan-btn-area">
+    <view class="scan-btn" bindtap="onScanCode">
+      <view class="scan-icon">📷</view>
+      <view class="scan-text">点击扫码</view>
+    </view>
+  </view>
+
+  <view class="scan-result" wx:if="{{hasResult}}">
+    <view class="section">
+      <view class="section-title">扫码结果</view>
+      <view class="result-type">类型：{{scanType}}</view>
+      <view class="result-content">{{scanResult}}</view>
+      <view class="result-actions">
+        <button class="btn-secondary" size="mini" bindtap="onCopyResult">复制内容</button>
+        <button class="btn-primary" size="mini" bindtap="onOpenUrl" wx:if="{{scanResult.indexOf('http') === 0}}">打开网址</button>
+      </view>
+    </view>
+  </view>
+
+  <view class="empty-state" wx:if="{{!hasResult && scanHistory.length === 0}}">
+    <view class="empty-icon">📷</view>
+    <view class="empty-text">点击上方按钮扫描二维码或条形码</view>
+  </view>
+
+  <view class="history-section" wx:if="{{scanHistory.length > 0}}">
+    <view class="history-header" bindtap="onToggleHistory">
+      <view class="history-title">扫码历史 ({{scanHistory.length}})</view>
+      <view class="toggle-arrow {{showHistory ? 'toggle-arrow-up' : ''}}">›</view>
+    </view>
+    <view class="history-list" wx:if="{{showHistory}}">
+      <view class="history-item" wx:for="{{scanHistory}}" wx:key="index" data-index="{{index}}" bindtap="onHistoryItemTap">
+        <view class="history-item-type">{{item.type}}</view>
+        <view class="history-item-result">{{item.result}}</view>
+        <view class="history-item-time">{{item.time}}</view>
+      </view>
+      <button class="btn-clear" bindtap="onClearHistory">清除历史</button>
+    </view>
+  </view>
+
+  <view class="ad-container">
+    <ad unit-id="" ad-intervals="30" binderror="" bindclose=""></ad>
+  </view>
+</view>

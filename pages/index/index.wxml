@@ -1,0 +1,29 @@
+<view class="container">
+  <view class="header">
+    <view class="header-title">二维码生成神器</view>
+    <view class="header-desc">一键生成多种类型二维码，支持添加LOGO和底部文字</view>
+  </view>
+
+  <view class="func-grid">
+    <view class="func-item" wx:for="{{funcList}}" wx:key="id" data-url="{{item.url}}" data-id="{{item.id}}" bindtap="onNavigateTap">
+      <view class="func-icon-wrap" style="background: {{item.color}}15;">
+        <text class="func-icon">{{item.icon}}</text>
+      </view>
+      <view class="func-info">
+        <view class="func-title">{{item.title}}</view>
+        <view class="func-desc">{{item.desc}}</view>
+      </view>
+      <view class="func-arrow">›</view>
+    </view>
+  </view>
+
+  <ad-banner ad-intervals="30" />
+
+  <view class="tips-section">
+    <view class="tips-title">使用提示</view>
+    <view class="tips-item">• 支持文本、网址、地图、名片多种二维码</view>
+    <view class="tips-item">• 可添加LOGO和底部文字自定义二维码</view>
+    <view class="tips-item">• 生成后可预览查看或直接保存到相册</view>
+    <view class="tips-item">• 扫一扫功能可快速识别二维码内容</view>
+  </view>
+</view>

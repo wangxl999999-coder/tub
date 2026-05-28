@@ -1,0 +1,96 @@
+.header {
+  background: linear-gradient(135deg, #4A90D9 0%, #357ABD 100%);
+  border-radius: 20rpx;
+  padding: 50rpx 40rpx;
+  margin-bottom: 30rpx;
+  color: #ffffff;
+}
+
+.header-title {
+  font-size: 42rpx;
+  font-weight: 700;
+  margin-bottom: 12rpx;
+}
+
+.header-desc {
+  font-size: 26rpx;
+  opacity: 0.85;
+}
+
+.func-grid {
+  margin-bottom: 24rpx;
+}
+
+.func-item {
+  display: flex;
+  align-items: center;
+  background: #ffffff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+  transition: all 0.2s;
+}
+
+.func-item:active {
+  transform: scale(0.98);
+  opacity: 0.9;
+}
+
+.func-icon-wrap {
+  width: 96rpx;
+  height: 96rpx;
+  border-radius: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-right: 24rpx;
+  flex-shrink: 0;
+}
+
+.func-icon {
+  font-size: 44rpx;
+}
+
+.func-info {
+  flex: 1;
+}
+
+.func-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 6rpx;
+}
+
+.func-desc {
+  font-size: 24rpx;
+  color: #999999;
+}
+
+.func-arrow {
+  font-size: 36rpx;
+  color: #cccccc;
+  font-weight: 300;
+  margin-left: 12rpx;
+}
+
+.tips-section {
+  background: #ffffff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  box-shadow: 0 2rpx 12rpx rgba(0, 0, 0, 0.06);
+}
+
+.tips-title {
+  font-size: 30rpx;
+  font-weight: 600;
+  color: #333333;
+  margin-bottom: 20rpx;
+}
+
+.tips-item {
+  font-size: 26rpx;
+  color: #666666;
+  line-height: 2;
+}

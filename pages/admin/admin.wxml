@@ -1,0 +1,132 @@
+<view class="container">
+  <view class="tab-bar">
+    <view class="tab-item {{currentTab === 'dashboard' ? 'tab-active' : ''}}" data-tab="dashboard" bindtap="onSwitchTab">数据看板</view>
+    <view class="tab-item {{currentTab === 'config' ? 'tab-active' : ''}}" data-tab="config" bindtap="onSwitchTab">广告配置</view>
+  </view>
+
+  <view wx:if="{{currentTab === 'dashboard'}}">
+    <view class="stats-overview">
+      <view class="stat-card stat-total">
+        <view class="stat-value">{{stats.total}}</view>
+        <view class="stat-label">总生成数</view>
+      </view>
+      <view class="stat-card stat-today">
+        <view class="stat-value">{{stats.todayCount}}</view>
+        <view class="stat-label">今日生成</view>
+      </view>
+      <view class="stat-card stat-week">
+        <view class="stat-value">{{stats.weekCount}}</view>
+        <view class="stat-label">本周生成</view>
+      </view>
+      <view class="stat-card stat-month">
+        <view class="stat-value">{{stats.monthCount}}</view>
+        <view class="stat-label">本月生成</view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">分类统计</view>
+      <view class="category-stats">
+        <view class="category-item">
+          <view class="category-icon" style="background:#4A90D915;">📝</view>
+          <view class="category-info">
+            <view class="category-name">文本二维码</view>
+            <view class="category-count">{{stats.textCount}} 次</view>
+          </view>
+          <view class="category-bar">
+            <view class="category-bar-fill" style="width:{{stats.total > 0 ? (stats.textCount / stats.total * 100) : 0}}%;background:#4A90D9;"></view>
+          </view>
+        </view>
+        <view class="category-item">
+          <view class="category-icon" style="background:#52C41A15;">🔗</view>
+          <view class="category-info">
+            <view class="category-name">网址二维码</view>
+            <view class="category-count">{{stats.urlCount}} 次</view>
+          </view>
+          <view class="category-bar">
+            <view class="category-bar-fill" style="width:{{stats.total > 0 ? (stats.urlCount / stats.total * 100) : 0}}%;background:#52C41A;"></view>
+          </view>
+        </view>
+        <view class="category-item">
+          <view class="category-icon" style="background:#FA8C1615;">📍</view>
+          <view class="category-info">
+            <view class="category-name">地图二维码</view>
+            <view class="category-count">{{stats.mapCount}} 次</view>
+          </view>
+          <view class="category-bar">
+            <view class="category-bar-fill" style="width:{{stats.total > 0 ? (stats.mapCount / stats.total * 100) : 0}}%;background:#FA8C16;"></view>
+          </view>
+        </view>
+        <view class="category-item">
+          <view class="category-icon" style="background:#722ED115;">👤</view>
+          <view class="category-info">
+            <view class="category-name">名片二维码</view>
+            <view class="category-count">{{stats.cardCount}} 次</view>
+          </view>
+          <view class="category-bar">
+            <view class="category-bar-fill" style="width:{{stats.total > 0 ? (stats.cardCount / stats.total * 100) : 0}}%;background:#722ED1;"></view>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">最近记录</view>
+      <view class="record-list" wx:if="{{recentRecords.length > 0}}">
+        <view class="record-item" wx:for="{{recentRecords}}" wx:key="index" data-index="{{index}}" bindtap="onRecordItemTap">
+          <view class="record-type">
+            <text wx:if="{{item.type === 'text'}}">📝</text>
+            <text wx:elif="{{item.type === 'url'}}">🔗</text>
+            <text wx:elif="{{item.type === 'map'}}">📍</text>
+            <text wx:elif="{{item.type === 'card'}}">👤</text>
+          </view>
+          <view class="record-info">
+            <view class="record-desc">{{item.data.content || item.data.url || item.data.name || ''}}</view>
+            <view class="record-time">{{item.createTime}}</view>
+          </view>
+        </view>
+      </view>
+      <view class="empty-state" wx:else>
+        <view class="empty-text">暂无生成记录</view>
+      </view>
+    </view>
+
+    <button class="btn-clear" bindtap="onClearRecords" wx:if="{{recentRecords.length > 0}}">清除所有记录</button>
+  </view>
+
+  <view wx:if="{{currentTab === 'config'}}">
+    <view class="section">
+      <view class="section-title">广告位配置</view>
+      <view class="config-desc">配置小程序内的广告展示信息</view>
+      <view class="config-item" bindtap="onNavigateToAdConfig">
+        <view class="config-info">
+          <view class="config-name">信息流广告配置</view>
+          <view class="config-detail">配置各页面的信息流广告单元ID</view>
+        </view>
+        <view class="config-arrow">›</view>
+      </view>
+    </view>
+
+    <view class="section">
+      <view class="section-title">广告说明</view>
+      <view class="ad-info-list">
+        <view class="ad-info-item">
+          <view class="ad-info-label">广告类型</view>
+          <view class="ad-info-value">信息流广告 (Banner Ad)</view>
+        </view>
+        <view class="ad-info-item">
+          <view class="ad-info-label">展示位置</view>
+          <view class="ad-info-value">各功能页面底部</view>
+        </view>
+        <view class="ad-info-item">
+          <view class="ad-info-label">刷新频率</view>
+          <view class="ad-info-value">30秒自动刷新</view>
+        </view>
+        <view class="ad-info-item">
+          <view class="ad-info-label">当前状态</view>
+          <view class="ad-info-value ad-status">待配置</view>
+        </view>
+      </view>
+    </view>
+  </view>
+</view>

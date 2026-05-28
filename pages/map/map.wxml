@@ -1,0 +1,57 @@
+<view class="container">
+  <view class="section">
+    <view class="section-title">选择位置</view>
+    <view class="location-picker" bindtap="onChooseLocation">
+      <view class="location-info" wx:if="{{hasLocation}}">
+        <view class="location-name">{{locationName}}</view>
+        <view class="location-address">{{locationAddress}}</view>
+        <view class="location-coords">{{latitude}}, {{longitude}}</view>
+      </view>
+      <view class="location-empty" wx:else>
+        <text class="location-icon">📍</text>
+        <text class="location-text">点击选择位置</text>
+      </view>
+      <view class="location-arrow">›</view>
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">底部文字</view>
+    <view class="form-item">
+      <input class="form-input" placeholder="请输入底部显示文字（选填，默认显示位置名）" value="{{bottomText}}" bindinput="onBottomTextInput" maxlength="30" />
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">LOGO</view>
+    <view class="logo-section">
+      <view class="logo-upload-area" bindtap="onChooseLogo" wx:if="{{!hasLogo}}">
+        <view class="logo-placeholder">
+          <text class="icon-plus">+</text>
+          <text>添加LOGO</text>
+        </view>
+      </view>
+      <view class="logo-preview" wx:if="{{hasLogo}}">
+        <image class="logo-img" src="{{logoPath}}" mode="aspectFill" />
+        <view class="logo-remove" bindtap="onRemoveLogo">✕</view>
+      </view>
+      <view class="logo-tip">建议尺寸 100x100，将显示在二维码中心</view>
+    </view>
+  </view>
+
+  <button class="btn-primary" bindtap="onGenerate">生成二维码</button>
+
+  <view class="qr-preview-area" wx:if="{{qrGenerated}}">
+    <view class="qr-canvas-wrap">
+      <canvas type="2d" id="{{canvasId}}" style="width:300px;height:340px;" />
+    </view>
+    <view class="btn-row">
+      <button class="btn-secondary" bindtap="onPreview">预览查看</button>
+      <button class="btn-primary" bindtap="onSave">保存到相册</button>
+    </view>
+  </view>
+
+  <view class="ad-container">
+    <ad unit-id="" ad-intervals="30" binderror="" bindclose=""></ad>
+  </view>
+</view>

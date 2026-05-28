@@ -1,0 +1,38 @@
+<view class="container">
+  <view class="section">
+    <view class="section-title">广告开关</view>
+    <view class="switch-row">
+      <view class="switch-label">启用广告展示</view>
+      <switch checked="{{adEnabled}}" bindchange="onAdEnabledChange" color="#4A90D9" />
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">广告单元ID配置</view>
+    <view class="form-item">
+      <view class="form-label">Banner广告单元ID</view>
+      <input class="form-input" placeholder="请输入Banner广告单元ID" value="{{bannerAdUnitId}}" bindinput="onBannerAdInput" />
+    </view>
+    <view class="form-item">
+      <view class="form-label">插屏广告单元ID</view>
+      <input class="form-input" placeholder="请输入插屏广告单元ID" value="{{interstitialAdUnitId}}" bindinput="onInterstitialAdInput" />
+    </view>
+    <view class="form-item">
+      <view class="form-label">激励视频广告单元ID</view>
+      <input class="form-input" placeholder="请输入激励视频广告单元ID" value="{{rewardedAdUnitId}}" bindinput="onRewardedAdInput" />
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">配置说明</view>
+    <view class="config-tips">
+      <view class="tip-item">1. 前往微信公众平台 → 流量主 → 广告位管理创建广告位</view>
+      <view class="tip-item">2. 获取对应类型的广告单元ID</view>
+      <view class="tip-item">3. 将广告单元ID填入上方对应输入框</view>
+      <view class="tip-item">4. 开启广告开关并保存配置</view>
+      <view class="tip-item">5. 信息流广告将在各功能页面底部展示</view>
+    </view>
+  </view>
+
+  <button class="btn-primary" bindtap="onSave">保存配置</button>
+</view>

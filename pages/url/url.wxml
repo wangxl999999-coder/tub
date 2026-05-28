@@ -1,0 +1,47 @@
+<view class="container">
+  <view class="section">
+    <view class="section-title">网址地址</view>
+    <view class="form-item">
+      <input class="form-input" type="url" placeholder="请输入网址，如 https://example.com" value="{{urlContent}}" bindinput="onUrlInput" maxlength="500" />
+    </view>
+    <view class="url-tip">自动补全 https:// 前缀，也可输入完整网址</view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">底部文字</view>
+    <view class="form-item">
+      <input class="form-input" placeholder="请输入底部显示文字（选填）" value="{{bottomText}}" bindinput="onBottomTextInput" maxlength="30" />
+    </view>
+  </view>
+
+  <view class="section">
+    <view class="section-title">LOGO</view>
+    <view class="logo-section">
+      <view class="logo-upload-area" bindtap="onChooseLogo" wx:if="{{!hasLogo}}">
+        <view class="logo-placeholder">
+          <text class="icon-plus">+</text>
+          <text>添加LOGO</text>
+        </view>
+      </view>
+      <view class="logo-preview" wx:if="{{hasLogo}}">
+        <image class="logo-img" src="{{logoPath}}" mode="aspectFill" />
+        <view class="logo-remove" bindtap="onRemoveLogo">✕</view>
+      </view>
+      <view class="logo-tip">建议尺寸 100x100，将显示在二维码中心</view>
+    </view>
+  </view>
+
+  <button class="btn-primary" bindtap="onGenerate">生成二维码</button>
+
+  <view class="qr-preview-area" wx:if="{{qrGenerated}}">
+    <view class="qr-canvas-wrap">
+      <canvas type="2d" id="{{canvasId}}" style="width:300px;height:340px;" />
+    </view>
+    <view class="btn-row">
+      <button class="btn-secondary" bindtap="onPreview">预览查看</button>
+      <button class="btn-primary" bindtap="onSave">保存到相册</button>
+    </view>
+  </view>
+
+  <ad-banner ad-intervals="30" />
+</view>

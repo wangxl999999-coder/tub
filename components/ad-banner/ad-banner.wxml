@@ -1,0 +1,9 @@
+<view class="ad-container" wx:if="{{adEnabled && bannerAdUnitId}}">
+  <ad
+    unit-id="{{bannerAdUnitId}}"
+    ad-intervals="{{adIntervals}}"
+    binderror="onAdError"
+    bindclose="onAdClose"
+    bindload="onAdLoad"
+  ></ad>
+</view>

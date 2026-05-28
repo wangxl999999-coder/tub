@@ -1,0 +1,21 @@
+.switch-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10rpx 0;
+}
+
+.switch-label {
+  font-size: 28rpx;
+  color: #333333;
+}
+
+.config-tips {
+  padding: 10rpx 0;
+}
+
+.tip-item {
+  font-size: 26rpx;
+  color: #666666;
+  line-height: 2;
+}
