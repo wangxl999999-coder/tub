@@ -24,7 +24,7 @@ function drawQRCode(options) {
 
   var query = wx.createSelectorQuery()
   query.select('#' + canvasId).fields({ node: true, size: true }).exec(function(res) {
-    if (!res[0]) {
+    if (!res || !res[0] || !res[0].node) {
       if (options.fail && typeof options.fail === 'function') {
         options.fail('canvas node not found')
       }

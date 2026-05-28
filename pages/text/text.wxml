@@ -33,7 +33,7 @@
 
   <button class="btn-primary" bindtap="onGenerate">生成二维码</button>
 
-  <view class="qr-preview-area" wx:if="{{qrGenerated}}">
+  <view class="qr-preview-area" hidden="{{!qrGenerated}}">
     <view class="qr-canvas-wrap">
       <canvas type="2d" id="{{canvasId}}" style="width:300px;height:340px;" />
     </view>

@@ -74,29 +74,33 @@ Page({
 
     wx.showLoading({ title: '生成中...' })
 
-    qrDraw.drawQRCode({
-      canvasId: that.data.canvasId,
-      text: geoUrl,
-      size: 260,
-      logo: that.data.hasLogo ? that.data.logoPath : '',
-      bottomText: that.data.bottomText || that.data.locationName,
-      complete: function() {
-        wx.hideLoading()
-        that.setData({ qrGenerated: true })
-        wx.showToast({ title: '生成成功', icon: 'success' })
-        util.saveQRRecord('map', {
-          name: that.data.locationName,
-          address: that.data.locationAddress,
-          latitude: that.data.latitude,
-          longitude: that.data.longitude,
-          hasLogo: that.data.hasLogo
+    that.setData({ qrGenerated: true }, function() {
+      setTimeout(function() {
+        qrDraw.drawQRCode({
+          canvasId: that.data.canvasId,
+          text: geoUrl,
+          size: 260,
+          logo: that.data.hasLogo ? that.data.logoPath : '',
+          bottomText: that.data.bottomText || that.data.locationName,
+          complete: function() {
+            wx.hideLoading()
+            wx.showToast({ title: '生成成功', icon: 'success' })
+            util.saveQRRecord('map', {
+              name: that.data.locationName,
+              address: that.data.locationAddress,
+              latitude: that.data.latitude,
+              longitude: that.data.longitude,
+              hasLogo: that.data.hasLogo
+            })
+          },
+          fail: function(err) {
+            wx.hideLoading()
+            that.setData({ qrGenerated: false })
+            wx.showToast({ title: '生成失败', icon: 'none' })
+            console.error('QR generation failed:', err)
+          }
         })
-      },
-      fail: function(err) {
-        wx.hideLoading()
-        wx.showToast({ title: '生成失败', icon: 'none' })
-        console.error('QR generation failed:', err)
-      }
+      }, 150)
     })
   },
 

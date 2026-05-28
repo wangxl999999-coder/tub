@@ -39,27 +39,31 @@ Page({
 
     wx.showLoading({ title: '生成中...' })
 
-    qrDraw.drawQRCode({
-      canvasId: that.data.canvasId,
-      text: that.data.textContent,
-      size: 260,
-      logo: that.data.hasLogo ? that.data.logoPath : '',
-      bottomText: that.data.bottomText,
-      complete: function() {
-        wx.hideLoading()
-        that.setData({ qrGenerated: true })
-        wx.showToast({ title: '生成成功', icon: 'success' })
-        util.saveQRRecord('text', {
-          content: that.data.textContent,
+    that.setData({ qrGenerated: true }, function() {
+      setTimeout(function() {
+        qrDraw.drawQRCode({
+          canvasId: that.data.canvasId,
+          text: that.data.textContent,
+          size: 260,
+          logo: that.data.hasLogo ? that.data.logoPath : '',
           bottomText: that.data.bottomText,
-          hasLogo: that.data.hasLogo
+          complete: function() {
+            wx.hideLoading()
+            wx.showToast({ title: '生成成功', icon: 'success' })
+            util.saveQRRecord('text', {
+              content: that.data.textContent,
+              bottomText: that.data.bottomText,
+              hasLogo: that.data.hasLogo
+            })
+          },
+          fail: function(err) {
+            wx.hideLoading()
+            that.setData({ qrGenerated: false })
+            wx.showToast({ title: '生成失败', icon: 'none' })
+            console.error('QR generation failed:', err)
+          }
         })
-      },
-      fail: function(err) {
-        wx.hideLoading()
-        wx.showToast({ title: '生成失败', icon: 'none' })
-        console.error('QR generation failed:', err)
-      }
+      }, 150)
     })
   },
 
