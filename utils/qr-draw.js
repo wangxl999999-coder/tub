@@ -1,5 +1,50 @@
 var QRCode = require('./qrcode.js')
 
+function getQRDataByteLength(text) {
+  var data = []
+  for (var i = 0, l = text.length; i < l; i++) {
+    var code = text.charCodeAt(i)
+    if (code > 0x10000) {
+      data.push(0, 0, 0, 0)
+    } else if (code > 0x800) {
+      data.push(0, 0, 0)
+    } else if (code > 0x80) {
+      data.push(0, 0)
+    } else {
+      data.push(0)
+    }
+  }
+  var byteCount = data.length
+  if (byteCount !== text.length) {
+    byteCount += 3
+  }
+  return byteCount
+}
+
+function calculateTypeNumber(text, errorCorrectLevel) {
+  var mode = 4
+  
+  for (var typeNumber = 1; typeNumber <= 40; typeNumber++) {
+    try {
+      var rsBlocks = QRCode.QRRSBlock.getRSBlocks(typeNumber, errorCorrectLevel)
+      var totalDataCount = 0
+      for (var i = 0; i < rsBlocks.length; i++) {
+        totalDataCount += rsBlocks[i].dataCount
+      }
+      
+      var lengthBits = QRCode.QRUtil.getLengthInBits(mode, typeNumber)
+      var totalBits = 4 + lengthBits + getQRDataByteLength(text) * 8
+      
+      if (totalBits <= totalDataCount * 8) {
+        return typeNumber
+      }
+    } catch (e) {
+      continue
+    }
+  }
+  return 10
+}
+
 function drawQRCode(options) {
   var canvasId = options.canvasId
   var canvasContext = options.canvasContext
@@ -13,11 +58,23 @@ function drawQRCode(options) {
   var bottomTextHeight = bottomText ? 50 : 0
   var totalHeight = size + bottomTextHeight + padding * 2
   var totalWidth = size + padding * 2
-  var qr = QRCode.create(0, QRCode.ErrorCorrectLevel.H)
-  qr.addData(text)
-  qr.make()
-  var moduleCount = qr.getModuleCount()
-  var cellSize = (size - 20) / moduleCount
+  
+  var qr, moduleCount, cellSize
+  try {
+    var errorCorrectLevel = QRCode.ErrorCorrectLevel.H
+    var typeNumber = calculateTypeNumber(text, errorCorrectLevel)
+    qr = QRCode.create(typeNumber, errorCorrectLevel)
+    qr.addData(text)
+    qr.make()
+    moduleCount = qr.getModuleCount()
+    cellSize = (size - 20) / moduleCount
+  } catch (e) {
+    if (options.fail && typeof options.fail === 'function') {
+      options.fail('二维码生成失败: ' + e.message)
+    }
+    return
+  }
+  
   var qrOffsetX = padding + 10
   var qrOffsetY = padding + 10
   var dpr = wx.getWindowInfo ? wx.getWindowInfo().pixelRatio : (wx.getSystemInfoSync().pixelRatio || 2)

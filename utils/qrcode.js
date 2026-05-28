@@ -41,6 +41,9 @@ var QRCode = (function() {
   }
 
   var QRCodeModel = function(typeNumber, errorCorrectLevel) {
+    if (typeNumber < 1 || typeNumber > 40) {
+      throw new Error('typeNumber out of range: ' + typeNumber + ', expected 1-40')
+    }
     this.typeNumber = typeNumber
     this.errorCorrectLevel = errorCorrectLevel
     this.modules = null
@@ -256,7 +259,12 @@ var QRCode = (function() {
       while (data != 0) { digit++; data >>>= 1 }
       return digit
     },
-    getPatternPosition: function(typeNumber) { return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1] },
+    getPatternPosition: function(typeNumber) { 
+      if (typeNumber < 1 || typeNumber > 40) {
+        throw new Error('typeNumber out of range: ' + typeNumber + ', expected 1-40')
+      }
+      return QRUtil.PATTERN_POSITION_TABLE[typeNumber - 1] 
+    },
     getMask: function(maskPattern, i, j) {
       switch (maskPattern) {
         case 0: return (i + j) % 2 == 0
@@ -390,6 +398,9 @@ var QRCode = (function() {
   }
 
   QRRSBlock.getRsBlockTable = function(typeNumber, errorCorrectLevel) {
+    if (typeNumber < 1 || typeNumber > 40) {
+      return undefined
+    }
     switch (errorCorrectLevel) {
       case 1: return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0]
       case 0: return QRRSBlock.RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1]
