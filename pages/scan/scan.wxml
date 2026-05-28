@@ -38,7 +38,5 @@
     </view>
   </view>
 
-  <view class="ad-container">
-    <ad unit-id="" ad-intervals="30" binderror="" bindclose=""></ad>
-  </view>
+  <ad-banner ad-intervals="30" />
 </view>

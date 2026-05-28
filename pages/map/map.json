@@ -1,4 +1,6 @@
 {
-  "usingComponents": {},
+  "usingComponents": {
+    "ad-banner": "/components/ad-banner/ad-banner"
+  },
   "navigationBarTitleText": "地图二维码"
 }
